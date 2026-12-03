@@ -208,6 +208,7 @@
   // Inclinazione 3D + riflesso dorato al movimento puntatore
   if (!calmo) {
     bp.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
       const r = bp.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
@@ -396,7 +397,7 @@
     const LC = cresta.getTotalLength();
     gsap.set(cresta, { strokeDasharray: LC, strokeDashoffset: LC });
     const tlLet = gsap.timeline({
-      scrollTrigger: { trigger: '.lettera', start: 'top 20%', end: 'bottom 88%', scrub: .5 }
+      scrollTrigger: { trigger: '.lettera', start: 'top 45%', end: 'bottom 125%', scrub: .5 }
     });
     tlLet.to('#parole .p', { opacity: 1, ease: 'none', stagger: .09 }, 0)
          .to(cresta, { strokeDashoffset: 0, ease: 'none', duration: .9 }, '>-0.4');
