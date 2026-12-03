@@ -228,7 +228,7 @@ em { font-style: italic; }
 .hero .nitida { object-position: 62% 50%; }
 .hero-testo { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(14svh + env(safe-area-inset-bottom)); }
 .occhiello { font: 600 .74rem var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--oro); margin-bottom: 1.1rem; }
-.hero h1 { font-size: clamp(3.6rem, 16vw, 8.4rem); line-height: .92; }
+.hero h1 { font-size: clamp(2.85rem, 12.2vw, 6.8rem); line-height: .95; }
 .hero h1 em { color: var(--oro); }
 .riga { display: block; overflow: hidden; padding-bottom: .08em; }
 .riga > span { display: inline-block; }
