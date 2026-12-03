@@ -208,9 +208,9 @@ em { font-style: italic; }
   border-radius: 4px; background: rgba(29, 38, 41, .14);
 }
 .lettera-dentro { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center; padding: 0 var(--pad); }
-.lettera-box { max-width: 24ch; width: 100%; }
+.lettera-box { max-width: 100%; }
 .lettera-cara { display: block; font: 700 clamp(2rem, 9vw, 3rem)/1 var(--mano); color: var(--rosso); transform: rotate(-3deg); transform-origin: left; margin-bottom: .9rem; }
-.parole { font: 400 min(clamp(1.5rem, 6.8vw, 3.15rem), 3.9svh)/1.22 var(--serif); letter-spacing: -.015em; }
+.parole { font: 400 min(clamp(1.5rem, 6.8vw, 3.15rem), 4.6svh)/1.22 var(--serif); letter-spacing: -.015em; max-width: 17ch; text-wrap: pretty; }
 .parole .p { opacity: .14; transition: none; }
 .parole .p.caldo { color: var(--rosso); font-style: italic; }
 .lettera-cresta { width: min(220px, 60%); height: auto; display: block; margin-top: 1.8rem; opacity: .85; }
