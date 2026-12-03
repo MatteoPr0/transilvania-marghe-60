@@ -7,90 +7,6 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
-  /* ---------- MOTORE SONORO DELICATO (Web Audio API, zero file esterni) ---------- */
-  let audioCtx = null;
-  let audioAttivo = true;
-  const suonoBtn = $('#suonoBtn');
-
-  function getCtx() {
-    if (!audioAttivo) return null;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    } catch (e) { return null; }
-  }
-
-  function nota(freq, startOffset, dur, gainPeak = 0.08, type = 'triangle') {
-    const ctx = getCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime + startOffset;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(gainPeak, now + 0.025);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(g);
-    g.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.04);
-  }
-
-  function rumoreCarta(dur = 0.22, gainPeak = 0.05) {
-    const ctx = getCtx();
-    if (!ctx) return;
-    const len = Math.floor(ctx.sampleRate * dur);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 1400;
-    filter.Q.value = 0.8;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(gainPeak, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-    src.connect(filter);
-    filter.connect(g);
-    g.connect(ctx.destination);
-    src.start();
-  }
-
-  const suoni = {
-    apri() {
-      rumoreCarta(0.32, 0.06);
-      // Accordo caldo di arpa/carillon (Fmaj9)
-      [349.23, 440, 523.25, 659.25, 783.99].forEach((f, i) => nota(f, 0.14 + i * 0.09, 1.35, 0.065, 'sine'));
-    },
-    strappo() {
-      rumoreCarta(0.18, 0.085);
-      nota(196, 0.12, 0.14, 0.09, 'triangle');
-      nota(523.25, 0.18, 0.45, 0.05, 'sine');
-    },
-    gira() {
-      rumoreCarta(0.11, 0.04);
-      nota(587.33, 0.02, 0.18, 0.035, 'sine');
-    },
-    tic() {
-      nota(659.25, 0, 0.14, 0.04, 'sine');
-    },
-    festa() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => nota(f, i * 0.08, 1.1, 0.06, 'sine'));
-    }
-  };
-
-  if (suonoBtn) {
-    suonoBtn.addEventListener('click', () => {
-      audioAttivo = !audioAttivo;
-      suonoBtn.setAttribute('aria-pressed', String(audioAttivo));
-      if (audioAttivo) suoni.tic();
-    });
-  }
-
   /* ---------- CREDITI FOTO ---------- */
   const CREDITI = [
     ['Măgura e il Piatra Craiului', 'Marek Ślusarczyk (Tupungato)', 'CC BY 3.0'],
@@ -186,20 +102,17 @@
   const regalo = $('#regalo');
   const cartellino = $('#cartellino');
   const fiocco = $('.fiocco');
-  const hud = $('#hud');
   let aperto = false;
 
   function sblocca() {
     document.body.classList.remove('chiuso');
     regalo.style.display = 'none';
-    if (hud) hud.classList.add('visibile');
     if (ok) ScrollTrigger.refresh();
   }
 
   function apriRegalo() {
     if (aperto) return;
     aperto = true;
-    suoni.apri();
     if (navigator.vibrate) navigator.vibrate([15, 40, 25]);
     coriandoli(65, innerWidth / 2, innerHeight * 0.42);
 
@@ -223,7 +136,6 @@
       .from('.hero .occhiello, .hero .sotto, .scorri', { opacity: 0, y: 20, duration: .9, stagger: .12 }, 1.75)
       .add(() => {
         document.body.classList.remove('chiuso');
-        if (hud) hud.classList.add('visibile');
       }, 1.55);
   }
 
@@ -280,7 +192,6 @@
     stubCta.textContent = 'Validata · Buon viaggio, Marghe!';
     try { localStorage.setItem(BP_KEY, '1'); } catch (_) {}
     if (conEffetto) {
-      suoni.strappo();
       if (navigator.vibrate) navigator.vibrate([20, 30, 15]);
       const rect = bp.getBoundingClientRect();
       coriandoli(42, rect.left + rect.width / 2, rect.top + rect.height * 0.65);
@@ -339,7 +250,7 @@
   const piTesto = $('#piTesto');
   const trekPts = $$('.profilo .tappa');
 
-  function selezionaTrek(idx, suono = false) {
+  function selezionaTrek(idx) {
     const t = TAPPE_TREK[idx];
     if (!t) return;
     piTitolo.textContent = t.titolo;
@@ -347,12 +258,11 @@
     trekPts.forEach((g, i) => g.classList.toggle('attivo', i === idx));
     if (ok) gsap.to(profiloHalo, { attr: { cx: t.x, cy: t.y }, duration: .45, ease: 'power3.out' });
     else { profiloHalo.setAttribute('cx', t.x); profiloHalo.setAttribute('cy', t.y); }
-    if (suono) suoni.tic();
   }
   trekPts.forEach(g => {
     const idx = Number(g.dataset.pt);
-    g.addEventListener('click', () => selezionaTrek(idx, true));
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selezionaTrek(idx, true); } });
+    g.addEventListener('click', () => selezionaTrek(idx));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selezionaTrek(idx); } });
   });
 
   /* ---------- MAPPA INTERATTIVA SINCRONIZZATA ---------- */
@@ -367,26 +277,24 @@
   const tappeLi = $$('#tappeLista li');
   const pinEls = $$('.mappa .pin');
 
-  function selezionaMappa(idx, suono = false) {
+  function selezionaMappa(idx) {
     const m = MAPPA_TAPPE[idx];
     if (!m) return;
     mappaBadge.textContent = m.badge;
     tappeLi.forEach((li, i) => li.classList.toggle('attiva', i === idx));
     if (ok) gsap.to(mappaHalo, { attr: { cx: m.x, cy: m.y }, duration: .45, ease: 'power3.out' });
     else { mappaHalo.setAttribute('cx', m.x); mappaHalo.setAttribute('cy', m.y); }
-    if (suono) suoni.tic();
   }
   [...tappeLi, ...pinEls].forEach(el => {
     const idx = Number(el.dataset.i);
-    el.addEventListener('click', () => selezionaMappa(idx, true));
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selezionaMappa(idx, true); } });
+    el.addEventListener('click', () => selezionaMappa(idx));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selezionaMappa(idx); } });
   });
 
   /* ---------- CARTOLINE POLAROID 3D FLIP ---------- */
   $$('.pol-wrap').forEach(card => {
     const toggle = () => {
       card.classList.toggle('girata');
-      suoni.gira();
       if (navigator.vibrate) navigator.vibrate(10);
     };
     card.addEventListener('click', toggle);
@@ -418,13 +326,8 @@
     conta.textContent = n === caselle.length ? 'Tutto pronto, si parte!' : `${n} di ${caselle.length}`;
     if (zainoFill) zainoFill.style.width = `${(n / caselle.length) * 100}%`;
     try { localStorage.setItem(CHIAVE, JSON.stringify(salvato)); } catch (e) {}
-    if (festeggia) {
-      if (n === caselle.length && !eraCompleto) {
-        suoni.festa();
-        coriandoli(110);
-      } else {
-        suoni.tic();
-      }
+    if (festeggia && n === caselle.length && !eraCompleto) {
+      coriandoli(110);
     }
     eraCompleto = n === caselle.length;
   }
@@ -446,13 +349,11 @@
       candelina.classList.add('spenta');
       desiderioHint.textContent = 'Desiderio espresso · Ci vediamo in Transilvania!';
       btnCoriandoli.textContent = 'Festeggia ancora';
-      suoni.festa();
       if (navigator.vibrate) navigator.vibrate([25, 40, 35]);
       coriandoli(200, innerWidth / 2, innerHeight * 0.48);
       setTimeout(() => coriandoli(90, innerWidth * 0.25, innerHeight * 0.52), 280);
       setTimeout(() => coriandoli(90, innerWidth * 0.75, innerHeight * 0.52), 460);
     } else {
-      suoni.festa();
       if (navigator.vibrate) navigator.vibrate(25);
       coriandoli(160, innerWidth / 2, innerHeight * 0.52);
     }
@@ -476,19 +377,6 @@
   par.innerHTML = par.textContent.trim().split(/\s+/).map(w =>
     `<span class="p${paroleCalde.has(w) ? ' caldo' : ''}">${w}</span>`
   ).join(' ');
-
-  // Evidenziazione capitolo attivo nella nav discreta
-  const navLinks = $$('.cap-nav a');
-  navLinks.forEach(a => {
-    const sec = document.getElementById(a.dataset.sec);
-    if (!sec) return;
-    ScrollTrigger.create({
-      trigger: sec,
-      start: 'top 52%',
-      end: 'bottom 52%',
-      onToggle: self => { if (self.isActive) navLinks.forEach(l => l.classList.toggle('attivo', l === a)); }
-    });
-  });
 
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
