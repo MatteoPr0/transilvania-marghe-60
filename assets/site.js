@@ -9,7 +9,7 @@
 
   /* ---------- CREDITI FOTO ---------- */
   const CREDITI = [
-    ['Măgura e il Piatra Craiului', 'Marek Ślusarczyk (Tupungato)', 'CC BY 3.0'],
+    ['Castello di Bran', 'Todor Bozhinov', 'CC BY-SA 4.0'],
     ['Peleș', 'TiberiuSahlean', 'CC BY-SA 3.0 ro'],
     ['Gole di Zărnești', 'Xulescu g', 'CC BY-SA 4.0'],
     ['Piatra Craiului', 'xulescu_g', 'CC BY-SA 2.0'],
@@ -132,7 +132,8 @@
       .to('.carta.sx', { xPercent: -102, duration: 1.08, ease: 'power4.inOut' }, .76)
       .to('.carta.dx', { xPercent: 102, duration: 1.08, ease: 'power4.inOut' }, .76)
       .from('.hero .sfondo', { scale: 1.2, duration: 2.4, ease: 'power3.out' }, .76)
-      .from('.hero h1 .riga > span', { yPercent: 115, duration: 1.2, stagger: .14, ease: 'power4.out' }, 1.35)
+      .from('.hero h1 .pre > span', { yPercent: 115, duration: 1.1, ease: 'power4.out' }, 1.3)
+      .from('.hero h1 .grande .l', { yPercent: 120, rotation: 8, opacity: 0, duration: 1.1, stagger: .055, ease: 'power4.out' }, 1.45)
       .from('.hero .occhiello, .hero .sotto, .scorri', { opacity: 0, y: 20, duration: .9, stagger: .12 }, 1.75)
       .add(() => {
         document.body.classList.remove('chiuso');
