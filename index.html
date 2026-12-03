@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1f1a">
 <title>Marghe, si parte · Transilvania</title>
-<meta name="description" content="Un weekend in Transilvania per il compleanno della Marghe: Peleș, Brașov e le montagne del Piatra Craiului.">
+<meta name="description" content="Un weekend in Transilvania per il compleanno della Marghe: Peleș, Brașov e le montagne del Piatra Craiului. Primavera 2027.">
 <meta property="og:title" content="Marghe, si parte">
 <meta property="og:description" content="Tre giorni in Transilvania, noi quattro. Primavera 2027.">
 <meta property="og:image" content="assets/img/hero.jpg">
@@ -15,31 +15,78 @@
 </head>
 <body class="chiuso">
 
-<!-- ============ IL PACCO ============ -->
-<div id="regalo" aria-label="Il regalo" role="dialog">
-  <div class="carta sx"></div><div class="carta dx"></div>
-  <div class="nastro v"></div><div class="nastro h"></div>
-  <svg class="fiocco" viewBox="-130 -80 260 280" aria-hidden="true">
-    <defs><radialGradient id="gf" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ef7d82"/><stop offset=".45" stop-color="#b8283a"/><stop offset="1" stop-color="#5e0b14"/></radialGradient></defs>
-    <path d="M-8,10 C-30,60 -40,120 -70,170 L-46,160 L-38,186 C-14,130 -4,70 6,14 Z" fill="url(#gf)"/>
-    <path d="M8,10 C34,58 52,110 86,150 L60,146 L56,172 C30,120 12,66 -4,14 Z" fill="url(#gf)"/>
-    <path d="M-4,0 C-40,-70 -130,-70 -122,-12 C-116,32 -48,22 -4,4 Z" fill="url(#gf)"/>
-    <path d="M-12,-2 C-46,-44 -100,-46 -104,-14 C-106,10 -60,12 -14,2 Z" fill="#000" opacity=".16"/>
-    <path d="M4,0 C40,-70 130,-70 122,-12 C116,32 48,22 4,4 Z" fill="url(#gf)"/>
-    <path d="M12,-2 C46,-44 100,-46 104,-14 C106,10 60,12 14,2 Z" fill="#000" opacity=".16"/>
-    <ellipse cx="0" cy="2" rx="22" ry="18" fill="url(#gf)"/>
-  </svg>
-  <div class="cartellino">
-    <span class="buco"></span>
-    <span class="c-per">Per la Marghe</span>
-    <span class="c-auguri">Auguri!</span>
-    <span class="c-anni">BUON COMPLEANNO</span>
+<!-- ============ IL PACCO REGALO INTERATTIVO ============ -->
+<div id="regalo" aria-label="Il regalo per La Marghe" role="dialog" aria-modal="true">
+  <div class="carta sx"></div>
+  <div class="carta dx"></div>
+  <div class="nastro v"></div>
+  <div class="nastro h"></div>
+
+  <div class="nodo-wrap" id="nodoWrap">
+    <svg class="fiocco" viewBox="-130 -80 260 280" aria-hidden="true">
+      <defs>
+        <radialGradient id="gf" cx=".35" cy=".35" r=".8">
+          <stop offset="0" stop-color="#ef7d82"/>
+          <stop offset=".45" stop-color="#b8283a"/>
+          <stop offset="1" stop-color="#5e0b14"/>
+        </radialGradient>
+        <radialGradient id="sigilloGrad" cx=".35" cy=".3" r=".7">
+          <stop offset="0" stop-color="#f3d893"/>
+          <stop offset=".55" stop-color="#c99b42"/>
+          <stop offset="1" stop-color="#875f1b"/>
+        </radialGradient>
+      </defs>
+      <path d="M-8,10 C-30,60 -40,120 -70,170 L-46,160 L-38,186 C-14,130 -4,70 6,14 Z" fill="url(#gf)"/>
+      <path d="M8,10 C34,58 52,110 86,150 L60,146 L56,172 C30,120 12,66 -4,14 Z" fill="url(#gf)"/>
+      <path d="M-4,0 C-40,-70 -130,-70 -122,-12 C-116,32 -48,22 -4,4 Z" fill="url(#gf)"/>
+      <path d="M-12,-2 C-46,-44 -100,-46 -104,-14 C-106,10 -60,12 -14,2 Z" fill="#000" opacity=".16"/>
+      <path d="M4,0 C40,-70 130,-70 122,-12 C116,32 48,22 4,4 Z" fill="url(#gf)"/>
+      <path d="M12,-2 C46,-44 100,-46 104,-14 C106,10 60,12 14,2 Z" fill="#000" opacity=".16"/>
+      <circle cx="0" cy="4" r="25" fill="url(#sigilloGrad)" stroke="#6c4912" stroke-width="1.5"/>
+      <circle cx="0" cy="4" r="19" fill="none" stroke="rgba(255,244,214,0.55)" stroke-width="1"/>
+      <text x="0" y="11" text-anchor="middle" fill="#4f3309" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="21">M</text>
+    </svg>
+
+    <div class="cartellino" id="cartellino" title="Trascina verso il basso o tocca per aprire">
+      <span class="filo-oro" aria-hidden="true"></span>
+      <span class="buco"></span>
+      <span class="c-per">Per la Marghe</span>
+      <span class="c-auguri">Auguri!</span>
+      <span class="c-anni">BUON COMPLEANNO</span>
+      <span class="c-trascina" id="trascinaHint">↓ tira giù</span>
+    </div>
   </div>
-  <button class="apri" id="apri">Tocca per aprire</button>
+
+  <button class="apri" id="apri">Tocca o tira il cartellino per aprire</button>
 </div>
 
+<!-- ============ OVERLAY ATMOSFERICI & CONTROLLI DISCRETI ============ -->
 <div class="grana" aria-hidden="true"></div>
 <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+
+<div class="hud" id="hud" aria-label="Controlli rapidi">
+  <nav class="cap-nav" aria-label="Capitoli del viaggio">
+    <a href="#volo" data-sec="volo">Volo</a>
+    <a href="#venerdi" data-sec="venerdi">Ven</a>
+    <a href="#sabato" data-sec="sabato">Sab</a>
+    <a href="#domenica" data-sec="domenica">Dom</a>
+    <a href="#mappa" data-sec="mappa">Mappa</a>
+    <a href="#cartoline" data-sec="cartoline">Foto</a>
+    <a href="#zaino" data-sec="zaino">Zaino</a>
+  </nav>
+  <button class="suono-btn" id="suonoBtn" type="button" aria-label="Attiva o disattiva i suoni" aria-pressed="true" title="Suoni">
+    <svg class="ic-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+    <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  </button>
+</div>
 
 <main>
 
@@ -49,6 +96,9 @@
     <img class="nitida" src="assets/img/hero.jpg" alt="I prati di Măgura e le montagne del Piatra Craiului">
     <img class="sfocata" src="assets/img/hero_blur.jpg" alt="" aria-hidden="true">
     <div class="velo"></div>
+    <div class="lucciole" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <div class="hero-testo">
       <p class="occhiello">Buon compleanno · primavera 2027</p>
       <h1><span class="riga"><span>Marghe,</span></span><span class="riga"><span><em>si parte.</em></span></span></h1>
@@ -61,34 +111,85 @@
 <!-- ============ LA LETTERA ============ -->
 <section class="lettera">
   <div class="lettera-dentro">
-    <p class="parole" id="parole">Per il tuo compleanno partiamo insieme: tu, Marti, Marco e Matte, da venerdì a domenica. Un castello fra gli abeti, una città medievale ai piedi dei Carpazi, una giornata a piedi in montagna e una cena tutta per te.</p>
+    <div class="lettera-box">
+      <p class="parole" id="parole">Per il tuo compleanno partiamo insieme: tu, Marti, Marco e Matte, da venerdì a domenica. Un castello fra gli abeti, una città medievale ai piedi dei Carpazi, una giornata a piedi in montagna e una cena tutta per te.</p>
+      <svg class="lettera-cresta" viewBox="0 0 260 32" aria-hidden="true">
+        <path id="crestaTratto" d="M 8 26 L 68 26 L 94 12 L 114 20 L 136 5 L 160 20 L 178 13 L 200 26 L 252 26" fill="none" stroke="#a3202c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
   </div>
 </section>
 
-<!-- ============ IL VOLO ============ -->
-<section class="volo">
+<!-- ============ IL VOLO & CARTA D'IMBARCO TATTILE 3D ============ -->
+<section class="volo" id="volo">
   <p class="etichetta">Venerdì mattina</p>
   <h2>Da Malpensa<br>a Bucarest</h2>
   <div class="rotta">
-    <svg viewBox="0 0 340 150" aria-hidden="true">
-      <path id="arco" d="M30,120 C110,10 230,10 310,120" fill="none" stroke="rgba(227,196,122,.35)" stroke-width="1.5" stroke-dasharray="4 6"/>
-      <path id="arcoPieno" d="M30,120 C110,10 230,10 310,120" fill="none" stroke="#e3c47a" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="30" cy="120" r="5" fill="#e3c47a"/><circle cx="310" cy="120" r="5" fill="#0f1f1a" stroke="#e3c47a" stroke-width="2"/>
-      <g id="aereo"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90) translate(-12,-12) scale(1.1)" fill="#f5efe3"/></g>
-      <text x="30" y="144" text-anchor="middle">MXP</text><text x="310" y="144" text-anchor="middle">OTP</text>
+    <svg viewBox="0 0 340 155" aria-hidden="true">
+      <path id="arco" d="M30,120 C110,10 230,10 310,120" fill="none" stroke="rgba(227,196,122,.32)" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <path id="arcoPieno" d="M30,120 C110,10 230,10 310,120" fill="none" stroke="#e3c47a" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="30" cy="120" r="5" fill="#e3c47a"/>
+      <circle cx="310" cy="120" r="5" fill="#0f1f1a" stroke="#e3c47a" stroke-width="2"/>
+      <g id="aereo">
+        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90) translate(-12,-12) scale(1.15)" fill="#f5efe3"/>
+      </g>
+      <text x="30" y="146" text-anchor="middle">MXP</text>
+      <text x="170" y="34" text-anchor="middle" class="rotta-tempo">2h 15m · volo diretto</text>
+      <text x="310" y="146" text-anchor="middle">OTP</text>
     </svg>
   </div>
-  <div class="carta-imbarco">
-    <div class="ci-testa"><span>AIR MARGHE</span><span>Carta d'imbarco</span></div>
-    <div class="ci-griglia">
-      <div><small>Passeggera</small><b>MARGHE</b></div>
-      <div><small>Volo</small><b>MG 060</b></div>
-      <div><small>Partenza</small><b>07:00</b></div>
-      <div><small>Arrivo</small><b>10:15</b></div>
-      <div><small>Gate</small><b>A60</b></div>
-      <div><small>Posto</small><b>6A</b></div>
+
+  <!-- Carta d'imbarco interattiva con riflesso oro e talloncino staccabile -->
+  <div class="bp-stage">
+    <div class="carta-imbarco" id="boardingPass">
+      <div class="ci-sheen" aria-hidden="true"></div>
+      <div class="ci-timbro" id="ciTimbro" aria-hidden="true">
+        <span>IMBARCATA</span>
+        <small>PRIMAVERA 2027</small>
+      </div>
+
+      <div class="ci-main">
+        <div class="ci-testa">
+          <span class="ci-brand">
+            <svg width="16" height="16" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" fill="none" stroke="#e3c47a" stroke-width="1.8"/>
+              <path d="M8 23 L15 14 L19 18 L24 11 L29 23" fill="none" stroke="#e3c47a" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            AIR MARGHE
+          </span>
+          <span>Carta d'imbarco</span>
+        </div>
+        <div class="ci-rotta-mini">
+          <div><b>MXP</b><small>Milano Malpensa</small></div>
+          <span class="ci-plane-sep" aria-hidden="true">✈</span>
+          <div style="text-align:right;"><b>OTP</b><small>Bucarest · Carpazi</small></div>
+        </div>
+        <div class="ci-griglia">
+          <div><small>Passeggera</small><b>MARGHE</b></div>
+          <div><small>Volo</small><b>MG 060</b></div>
+          <div><small>Partenza</small><b>07:00</b></div>
+          <div><small>Arrivo</small><b>10:15</b></div>
+          <div><small>Gate</small><b>A60</b></div>
+          <div><small>Posto</small><b class="ci-seat">6A</b></div>
+        </div>
+        <p class="ci-nota">Due ore e un quarto di volo. In Romania è un'ora avanti.</p>
+      </div>
+
+      <div class="ci-perf" aria-hidden="true">
+        <span class="tacca l"></span>
+        <span class="linea-strappo"></span>
+        <span class="tacca r"></span>
+      </div>
+
+      <button class="ci-stub" id="ciStub" type="button" aria-label="Tocca per strappare il talloncino e validare il biglietto">
+        <div class="ci-stub-top">
+          <span>TALLONCINO · PRIORITY</span>
+          <b>MG 060 · 6A</b>
+        </div>
+        <div class="ci-barcode" aria-hidden="true"></div>
+        <span class="ci-stub-cta" id="ciStubCta">Tocca qui per validare la carta d'imbarco ✂</span>
+      </button>
     </div>
-    <p class="ci-nota">Due ore e un quarto di volo. In Romania è un'ora avanti.</p>
   </div>
 </section>
 
@@ -127,12 +228,12 @@
     <article class="scheda"><span class="ora">9:00</span><p>A piedi dentro le <b>gole di Zărnești</b>, fra pareti di roccia altissime, e poi su nel bosco fino al rifugio Curmătura.</p></article>
     <article class="scheda"><span class="ora">12:00</span><p>Pranzo al rifugio, famoso per le zuppe. Chi ha ancora gambe sale al Piatra Mică, a 1.816 metri.</p></article>
     <article class="scheda"><span class="ora">14:00</span><p>Si scende fra i prati e i covoni di <b>Măgura</b>, un paese di pastori. Alla macchina verso le quattro.</p></article>
-    <article class="scheda festa"><span class="ora">20:00</span><p>La <b>cena del tuo compleanno</b>, a Brașov.</p></article>
+    <article class="scheda festa"><span class="ora">20:00</span><p>La <b>cena del tuo compleanno</b>, a Brașov — calici alti, candeline e tutto il tempo del mondo.</p></article>
   </div>
 </section>
 
-<!-- ============ IL CAMMINO ============ -->
-<section class="cammino">
+<!-- ============ IL CAMMINO INTERATTIVO ============ -->
+<section class="cammino" id="cammino">
   <div class="cammino-sfondo"><img src="assets/img/trek.jpg" alt="" aria-hidden="true" loading="lazy"></div>
   <div class="cammino-dentro">
     <p class="etichetta">Il cammino di sabato</p>
@@ -142,16 +243,55 @@
       <div><b data-n="800">0</b><small>m di salita</small></div>
       <div><b data-n="5">0</b><small>ore, con calma</small></div>
     </div>
-    <svg class="profilo" viewBox="0 0 520 190" aria-label="Profilo del sentiero">
-      <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c47a" stop-opacity=".35"/><stop offset="1" stop-color="#e3c47a" stop-opacity="0"/></linearGradient></defs>
-      <line x1="20" y1="135" x2="500" y2="135" stroke="rgba(245,239,227,.18)"/>
-      <path id="profiloArea" d="M 30 132 C 95 125, 130 112, 180 76 C 230 44, 265 28, 305 28 C 355 28, 395 88, 440 102 C 468 112, 480 122, 498 130 L 498 135 L 30 135 Z" fill="url(#pf)"/>
-      <path id="profiloLinea" d="M 30 132 C 95 125, 130 112, 180 76 C 230 44, 265 28, 305 28 C 355 28, 395 88, 440 102 C 468 112, 480 122, 498 130" fill="none" stroke="#e3c47a" stroke-width="2.6" stroke-linecap="round"/>
-      <g class="tappa"><circle cx="56" cy="128" r="6"/><text x="56" y="158">Gole</text><text class="q" x="56" y="173">800 m</text></g>
-      <g class="tappa"><circle cx="182" cy="74" r="6"/><text x="182" y="158">Curmătura</text><text class="q" x="182" y="173">1.470 m</text></g>
-      <g class="tappa top"><circle cx="305" cy="28" r="7.5"/><text x="305" y="158">Piatra Mică</text><text class="q" x="305" y="173">1.816 m</text></g>
-      <g class="tappa"><circle cx="440" cy="102" r="6"/><text x="440" y="158">Măgura</text><text class="q" x="440" y="173">1.000 m</text></g>
-    </svg>
+
+    <div class="profilo-card">
+      <svg class="profilo" viewBox="0 0 520 192" aria-label="Profilo interattivo del sentiero sui Monti Piatra Craiului">
+        <defs>
+          <linearGradient id="pf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3c47a" stop-opacity=".36"/>
+            <stop offset="1" stop-color="#e3c47a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="20" y1="45" x2="500" y2="45" stroke="rgba(245,239,227,.08)" stroke-dasharray="3 5"/>
+        <line x1="20" y1="90" x2="500" y2="90" stroke="rgba(245,239,227,.08)" stroke-dasharray="3 5"/>
+        <line x1="20" y1="135" x2="500" y2="135" stroke="rgba(245,239,227,.2)"/>
+        <path id="profiloArea" d="M 30 132 C 95 125, 130 112, 180 76 C 230 44, 265 28, 305 28 C 355 28, 395 88, 440 102 C 468 112, 480 122, 498 130 L 498 135 L 30 135 Z" fill="url(#pf)"/>
+        <path id="profiloLinea" d="M 30 132 C 95 125, 130 112, 180 76 C 230 44, 265 28, 305 28 C 355 28, 395 88, 440 102 C 468 112, 480 122, 498 130" fill="none" stroke="#e3c47a" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Anello pulsante sulla tappa selezionata -->
+        <circle id="profiloHalo" cx="305" cy="28" r="15" fill="rgba(227,196,122,.2)" stroke="rgba(227,196,122,.7)" stroke-width="1.2"/>
+
+        <g class="tappa" data-pt="0" role="button" tabindex="0" aria-label="Gole di Zărnești, 800 metri">
+          <circle cx="56" cy="128" r="7"/>
+          <text x="56" y="158">Gole</text>
+          <text class="q" x="56" y="174">800 m</text>
+        </g>
+        <g class="tappa" data-pt="1" role="button" tabindex="0" aria-label="Rifugio Curmătura, 1470 metri">
+          <circle cx="182" cy="74" r="7"/>
+          <text x="182" y="158">Curmătura</text>
+          <text class="q" x="182" y="174">1.470 m</text>
+        </g>
+        <g class="tappa top attivo" data-pt="2" role="button" tabindex="0" aria-label="Piatra Mică, 1816 metri">
+          <circle cx="305" cy="28" r="8"/>
+          <text x="305" y="158">Piatra Mică</text>
+          <text class="q" x="305" y="174">1.816 m</text>
+        </g>
+        <g class="tappa" data-pt="3" role="button" tabindex="0" aria-label="Villaggio di Măgura, 1000 metri">
+          <circle cx="440" cy="102" r="7"/>
+          <text x="440" y="158">Măgura</text>
+          <text class="q" x="440" y="174">1.000 m</text>
+        </g>
+      </svg>
+
+      <div class="profilo-info" id="profiloInfo">
+        <div class="pi-top">
+          <strong id="piTitolo">Piatra Mică · 1.816 m</strong>
+          <span class="pi-hint">Tocca le tappe</span>
+        </div>
+        <p id="piTesto">Il punto più alto del giro: panorama aperto sulla grande cresta calcarea bianca e sui Monti Bucegi. È facoltativo: chi preferisce resta al sole al rifugio con una zuppa calda.</p>
+      </div>
+    </div>
+
     <p class="cammino-nota">Il Piatra Mică è facoltativo: chi vuole aspetta al rifugio con una zuppa.</p>
   </div>
 </section>
@@ -175,51 +315,167 @@
   </div>
 </section>
 
-<!-- ============ LA MAPPA ============ -->
-<section class="mappa">
-  <p class="etichetta">Il giro</p>
-  <h2>Quattrocento chilometri fra i Carpazi</h2>
-  <div class="mappa-quadro">
-    <svg viewBox="128 4 214 224" aria-label="Mappa del giro: Bucarest, Sinaia, Brașov, Zărnești">
-      <image href="assets/map.jpg" x="0" y="0" width="460" height="230" preserveAspectRatio="xMidYMid slice"/>
-      <rect width="460" height="230" fill="#f5efe3" opacity=".18"/>
-      <polyline id="strada" points="279.9,213.3 278.1,213.5 277.9,201.4 278.7,195.2 283.4,184.8 280.0,174.3 278.9,165.2 275.2,159.4 271.1,159.3 264.8,150.6 264.6,144.9 247.9,134.4 239.9,121.9 232.3,114.2 229.8,106.7 224.9,99.7 222.5,89.6 216.3,84.9 213.3,76.7 214.7,77.1 213.0,74.9 212.4,72.3 212.8,71.3 212.2,69.9 212.1,67.3 212.7,66.2 214.3,65.2 214.6,64.2 214.0,62.7 214.6,62.1 214.8,61.2 215.6,60.4 216.2,59.1 215.3,57.3 215.9,55.2 215.8,54.4 217.0,51.9 216.6,49.6 217.3,48.9 217.5,46.4 218.7,45.3 218.7,43.0 219.1,42.3 222.6,38.2 223.2,36.9 227.4,32.5 226.5,31.3 222.0,24.9 220.2,24.4 218.1,22.9 216.1,23.3 214.4,24.6 209.7,26.6 207.5,28.1 203.9,27.4 202.6,28.5 201.6,32.4 201.0,38.4 198.6,39.3 196.0,40.7 193.9,43.1 192.8,40.8 191.5,38.7 188.2,40.4 186.6,41.0 185.4,41.9 174.6,47.6" fill="none" stroke="#a3202c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-      <g class="pin" data-i="0"><circle cx="279.9" cy="213.8" r="6"/><text x="292" y="217">Bucarest</text></g>
-      <g class="pin" data-i="1"><circle cx="213.1" cy="76.5" r="6"/><text x="225" y="80">Sinaia</text></g>
-      <g class="pin base" data-i="2"><circle cx="220.3" cy="24.2" r="7"/><text x="232" y="22">Brașov</text></g>
-      <g class="pin" data-i="3"><circle cx="174.6" cy="47.6" r="6"/><text x="166" y="63" text-anchor="middle">Zărnești</text></g>
-      <text x="338" y="224" text-anchor="end" class="attr">© Esri, OpenStreetMap</text>
-    </svg>
+<!-- ============ LA MAPPA INTERATTIVA ============ -->
+<section class="mappa" id="mappa">
+  <div class="mappa-wrap">
+    <p class="etichetta">Il giro</p>
+    <h2>Quattrocento chilometri fra i Carpazi</h2>
+    <div class="mappa-layout">
+      <div class="mappa-quadro">
+        <svg viewBox="128 4 214 224" aria-label="Mappa interattiva del giro: Bucarest, Sinaia, Brașov, Zărnești">
+          <image href="assets/map.jpg" x="0" y="0" width="460" height="230" preserveAspectRatio="xMidYMid slice"/>
+          <rect width="460" height="230" fill="#f5efe3" opacity=".16"/>
+          <polyline id="strada" points="279.9,213.3 278.1,213.5 277.9,201.4 278.7,195.2 283.4,184.8 280.0,174.3 278.9,165.2 275.2,159.4 271.1,159.3 264.8,150.6 264.6,144.9 247.9,134.4 239.9,121.9 232.3,114.2 229.8,106.7 224.9,99.7 222.5,89.6 216.3,84.9 213.3,76.7 214.7,77.1 213.0,74.9 212.4,72.3 212.8,71.3 212.2,69.9 212.1,67.3 212.7,66.2 214.3,65.2 214.6,64.2 214.0,62.7 214.6,62.1 214.8,61.2 215.6,60.4 216.2,59.1 215.3,57.3 215.9,55.2 215.8,54.4 217.0,51.9 216.6,49.6 217.3,48.9 217.5,46.4 218.7,45.3 218.7,43.0 219.1,42.3 222.6,38.2 223.2,36.9 227.4,32.5 226.5,31.3 222.0,24.9 220.2,24.4 218.1,22.9 216.1,23.3 214.4,24.6 209.7,26.6 207.5,28.1 203.9,27.4 202.6,28.5 201.6,32.4 201.0,38.4 198.6,39.3 196.0,40.7 193.9,43.1 192.8,40.8 191.5,38.7 188.2,40.4 186.6,41.0 185.4,41.9 174.6,47.6" fill="none" stroke="#a3202c" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 1.4px rgba(255,255,255,0.95));"/>
+
+          <circle id="mappaHalo" cx="220.3" cy="24.2" r="13" fill="rgba(163,32,44,.2)" stroke="#a3202c" stroke-width="1.3"/>
+
+          <g class="pin" data-i="0" role="button" tabindex="0"><circle cx="279.9" cy="213.8" r="6"/><text x="292" y="217">Bucarest</text></g>
+          <g class="pin" data-i="1" role="button" tabindex="0"><circle cx="213.1" cy="76.5" r="6"/><text x="225" y="80">Sinaia</text></g>
+          <g class="pin base" data-i="2" role="button" tabindex="0"><circle cx="220.3" cy="24.2" r="7"/><text x="232" y="22">Brașov</text></g>
+          <g class="pin" data-i="3" role="button" tabindex="0"><circle cx="174.6" cy="47.6" r="6"/><text x="166" y="63" text-anchor="middle">Zărnești</text></g>
+          <text x="338" y="224" text-anchor="end" class="attr">© Esri, OpenStreetMap</text>
+        </svg>
+        <div class="mappa-badge" id="mappaBadge">Brașov · La nostra base · 2 notti</div>
+      </div>
+
+      <ol class="tappe" id="tappeLista">
+        <li data-i="0" role="button" tabindex="0"><b>Bucarest Otopeni</b><span>si atterra e si prende la macchina</span></li>
+        <li data-i="1" role="button" tabindex="0"><b>Sinaia</b><span>un'ora e mezza · il castello di Peleș</span></li>
+        <li data-i="2" class="attiva" role="button" tabindex="0"><b>Brașov</b><span>tre quarti d'ora · due notti in centro</span></li>
+        <li data-i="3" role="button" tabindex="0"><b>Zărnești</b><span>trentacinque minuti · le gole e il rifugio</span></li>
+      </ol>
+    </div>
   </div>
-  <ol class="tappe">
-    <li><b>Bucarest Otopeni</b><span>si atterra e si prende la macchina</span></li>
-    <li><b>Sinaia</b><span>un'ora e mezza · il castello di Peleș</span></li>
-    <li><b>Brașov</b><span>tre quarti d'ora · due notti in centro</span></li>
-    <li><b>Zărnești</b><span>trentacinque minuti · le gole e il rifugio</span></li>
-  </ol>
 </section>
 
-<!-- ============ GALLERIA ============ -->
-<section class="galleria">
-  <p class="etichetta">Cosa vedremo</p>
-  <h2>Sei cartoline</h2>
-  <p class="suggerimento">Scorri di lato</p>
+<!-- ============ GALLERIA: 6 CARTOLINE CHE SI GIRANO IN 3D ============ -->
+<section class="galleria" id="cartoline">
+  <div class="galleria-head">
+    <div>
+      <p class="etichetta">Cosa vedremo</p>
+      <h2>Sei cartoline</h2>
+      <p class="suggerimento">Scorri di lato · tocca una cartolina per girarla ↻</p>
+    </div>
+    <div class="galleria-frecce" aria-label="Scorri cartoline">
+      <button type="button" id="galPrev" aria-label="Cartolina precedente">←</button>
+      <button type="button" id="galNext" aria-label="Cartolina successiva">→</button>
+    </div>
+  </div>
+
   <div class="striscia" id="striscia">
-    <figure class="pol"><img src="assets/img/g_peles.jpg" alt="Il castello di Peleș" loading="lazy"><figcaption>Peleș</figcaption></figure>
-    <figure class="pol"><img src="assets/img/g_chiesa.jpg" alt="La Chiesa Nera di Brașov" loading="lazy"><figcaption>La Chiesa Nera</figcaption></figure>
-    <figure class="pol"><img src="assets/img/g_gole.jpg" alt="Le gole di Zărnești" loading="lazy"><figcaption>Le gole</figcaption></figure>
-    <figure class="pol"><img src="assets/img/g_cresta.jpg" alt="La cresta del Piatra Craiului" loading="lazy"><figcaption>La cresta</figcaption></figure>
-    <figure class="pol"><img src="assets/img/g_magura.jpg" alt="Il sentiero nei prati sopra Măgura" loading="lazy"><figcaption>Măgura</figcaption></figure>
-    <figure class="pol"><img src="assets/img/g_piazza.jpg" alt="Piața Sfatului a Brașov" loading="lazy"><figcaption>Piața Sfatului</figcaption></figure>
+    <div class="pol-wrap" tabindex="0" role="button" aria-label="Cartolina Peleș: tocca per leggere il retro">
+      <div class="pol">
+        <figure class="pol-faccia pol-fronte">
+          <img src="assets/img/g_peles.jpg" alt="Il castello di Peleș" loading="lazy">
+          <figcaption>Peleș<span class="gira-tag">↻ gira</span></figcaption>
+        </figure>
+        <div class="pol-faccia pol-retro">
+          <div class="retro-top">
+            <span class="timbro-posta">SINAIA · 2027</span>
+            <span class="francobollo"><i>RO</i><small>60</small></span>
+          </div>
+          <p class="retro-testo">160 stanze intagliate nel legno di noce e vetrate dipinte a mano. Nel 1883 fu il primo castello d'Europa illuminato a elettricità.</p>
+          <span class="retro-luogo">Sinaia · 970 m s.l.m.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-wrap" tabindex="0" role="button" aria-label="Cartolina La Chiesa Nera: tocca per leggere il retro">
+      <div class="pol">
+        <figure class="pol-faccia pol-fronte">
+          <img src="assets/img/g_chiesa.jpg" alt="La Chiesa Nera di Brașov" loading="lazy">
+          <figcaption>La Chiesa Nera<span class="gira-tag">↻ gira</span></figcaption>
+        </figure>
+        <div class="pol-faccia pol-retro">
+          <div class="retro-top">
+            <span class="timbro-posta">BRAȘOV · 2027</span>
+            <span class="francobollo"><i>RO</i><small>60</small></span>
+          </div>
+          <p class="retro-testo">Il nome viene dal grande incendio del 1689 che ne annerì le mura. Dentro custodisce un organo da 4.000 canne e 119 tappeti antichi.</p>
+          <span class="retro-luogo">Centro storico di Brașov</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-wrap" tabindex="0" role="button" aria-label="Cartolina Le gole: tocca per leggere il retro">
+      <div class="pol">
+        <figure class="pol-faccia pol-fronte">
+          <img src="assets/img/g_gole.jpg" alt="Le gole di Zărnești" loading="lazy">
+          <figcaption>Le gole<span class="gira-tag">↻ gira</span></figcaption>
+        </figure>
+        <div class="pol-faccia pol-retro">
+          <div class="retro-top">
+            <span class="timbro-posta">ZĂRNEȘTI · 2027</span>
+            <span class="francobollo"><i>RO</i><small>60</small></span>
+          </div>
+          <p class="retro-testo">Si cammina sul fondo di un canyon calcareo con pareti verticali alte 200 metri: la porta d'ingresso più scenografica dei Carpazi.</p>
+          <span class="retro-luogo">Prăpăstiile Zărneștilor · 800 m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-wrap" tabindex="0" role="button" aria-label="Cartolina La cresta: tocca per leggere il retro">
+      <div class="pol">
+        <figure class="pol-faccia pol-fronte">
+          <img src="assets/img/g_cresta.jpg" alt="La cresta del Piatra Craiului" loading="lazy">
+          <figcaption>La cresta<span class="gira-tag">↻ gira</span></figcaption>
+        </figure>
+        <div class="pol-faccia pol-retro">
+          <div class="retro-top">
+            <span class="timbro-posta">CARPAZI · 2027</span>
+            <span class="francobollo"><i>RO</i><small>60</small></span>
+          </div>
+          <p class="retro-testo">Una lama di roccia bianca lunga 25 chilometri: la chiamano le Dolomiti della Romania. In primavera sui prati sbocciano i garofani selvatici.</p>
+          <span class="retro-luogo">Piatra Mică · 1.816 m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-wrap" tabindex="0" role="button" aria-label="Cartolina Măgura: tocca per leggere il retro">
+      <div class="pol">
+        <figure class="pol-faccia pol-fronte">
+          <img src="assets/img/g_magura.jpg" alt="Il sentiero nei prati sopra Măgura" loading="lazy">
+          <figcaption>Măgura<span class="gira-tag">↻ gira</span></figcaption>
+        </figure>
+        <div class="pol-faccia pol-retro">
+          <div class="retro-top">
+            <span class="timbro-posta">MĂGURA · 2027</span>
+            <span class="francobollo"><i>RO</i><small>60</small></span>
+          </div>
+          <p class="retro-testo">Un villaggio rimasto fermo nel tempo, con sentieri sterrati, pagliai profumati e una vista dorata che abbraccia tutta la catena.</p>
+          <span class="retro-luogo">Villaggio di Măgura · 1.000 m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-wrap" tabindex="0" role="button" aria-label="Cartolina Piața Sfatului: tocca per leggere il retro">
+      <div class="pol">
+        <figure class="pol-faccia pol-fronte">
+          <img src="assets/img/g_piazza.jpg" alt="Piața Sfatului a Brașov" loading="lazy">
+          <figcaption>Piața Sfatului<span class="gira-tag">↻ gira</span></figcaption>
+        </figure>
+        <div class="pol-faccia pol-retro">
+          <div class="retro-top">
+            <span class="timbro-posta">FESTA · 2027</span>
+            <span class="francobollo"><i>RO</i><small>60</small></span>
+          </div>
+          <p class="retro-testo">Facciate pastello, tetti rossi e il profilo verde del Monte Tâmpa sullo sfondo. Sabato sera è qui che brindiamo ai tuoi 60 anni.</p>
+          <span class="retro-luogo">Brașov · Sabato ore 20:00</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ============ ZAINO ============ -->
-<section class="zaino">
+<section class="zaino" id="zaino">
   <p class="etichetta">Nello zaino</p>
   <h2>A te tocca solo questo</h2>
   <p class="zaino-intro">Voli, macchina, albergo e cena li prenotiamo noi. Spunta le cose man mano che prepari la borsa: il telefono se le ricorda.</p>
-  <p class="conta" id="conta">0 di 6</p>
+  <div class="zaino-stato">
+    <p class="conta" id="conta">0 di 6</p>
+    <div class="zaino-barra" aria-hidden="true"><span id="zainoFill"></span></div>
+  </div>
   <ul class="lista" id="lista">
     <li><label><input type="checkbox" data-id="scarponi"><span>Scarponi comodi, già usati</span></label></li>
     <li><label><input type="checkbox" data-id="giacca"><span>Giacca a vento leggera, anche per la pioggia</span></label></li>
@@ -230,16 +486,24 @@
   </ul>
 </section>
 
-<!-- ============ FINALE ============ -->
-<section class="capitolo finale">
+<!-- ============ FINALE CON CANDELINA DA SPEGNERE ============ -->
+<section class="capitolo finale" id="finale">
   <div class="sfondo">
     <img class="nitida" src="assets/img/finale.jpg" alt="Măgura in primavera con le montagne" loading="lazy">
     <img class="sfocata" src="assets/img/finale_blur.jpg" alt="" aria-hidden="true">
     <div class="velo"></div>
     <div class="finale-testo">
+      <button class="candelina" id="candelina" type="button" aria-label="Tocca la candelina per spegnerla ed esprimere un desiderio">
+        <span class="fumo" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fiamma-aura" aria-hidden="true"></span>
+        <span class="fiamma" aria-hidden="true"></span>
+        <span class="stoppino" aria-hidden="true"></span>
+        <span class="cera" aria-hidden="true"></span>
+      </button>
+      <p class="desiderio-hint" id="desiderioHint">Tocca la candelina per esprimere un desiderio</p>
       <h2><span class="riga"><span>Buon compleanno,</span></span><span class="riga"><span><em>Marghe.</em></span></span></h2>
       <p class="firma">Marti, Marco e Matte</p>
-      <button class="coriandoli" id="coriandoli">Festeggia</button>
+      <button class="coriandoli" id="coriandoli" type="button">Esprimi un desiderio</button>
     </div>
   </div>
 </section>
