@@ -109,7 +109,7 @@
 
 <!-- ============ IL VOLO & CARTA D'IMBARCO TATTILE 3D ============ -->
 <section class="volo" id="volo">
-  <p class="etichetta">Venerdì mattina</p>
+  <p class="etichetta">Venerdì mattina · Volo ufficiale Air Marghe</p>
   <h2>Da Malpensa<br>a Bucarest</h2>
   <div class="rotta">
     <svg viewBox="0 0 340 155" aria-hidden="true">
@@ -132,7 +132,7 @@
       <div class="ci-sheen" aria-hidden="true"></div>
       <div class="ci-timbro" id="ciTimbro" aria-hidden="true">
         <span>IMBARCATA</span>
-        <small>PRIMAVERA 2027</small>
+        <small>ZERO SCUSE · 2027</small>
       </div>
 
       <div class="ci-main">
@@ -144,7 +144,7 @@
             </svg>
             AIR MARGHE
           </span>
-          <span>Carta d'imbarco</span>
+          <span>Classe Zaino in Spalla</span>
         </div>
         <div class="ci-rotta-mini">
           <div><b>MXP</b><small>Milano Malpensa</small></div>
@@ -159,7 +159,7 @@
           <div><small>Gate</small><b>A60</b></div>
           <div><small>Posto</small><b class="ci-seat">6A</b></div>
         </div>
-        <p class="ci-nota">Due ore e un quarto di volo. In Romania è un'ora avanti.</p>
+        <p class="ci-nota">Niente prima classe (non esageriamo!), ma posto finestrino assicurato e tariffa 0 € a carico dei figli. In Romania è un'ora avanti.</p>
       </div>
 
       <div class="ci-perf" aria-hidden="true">
@@ -170,14 +170,21 @@
 
       <button class="ci-stub" id="ciStub" type="button" aria-label="Tocca per strappare il talloncino e validare il biglietto">
         <div class="ci-stub-top">
-          <span>TALLONCINO · PRIORITY</span>
-          <b>MG 060 · 6A</b>
+          <span>TALLONCINO · CLASSE FAMIGLIA</span>
+          <b>TARIFFA 0 €</b>
         </div>
         <div class="ci-barcode" aria-hidden="true"></div>
-        <span class="ci-stub-cta" id="ciStubCta">Tocca qui per validare la carta d'imbarco ✂</span>
+        <span class="ci-stub-cta" id="ciStubCta">Tocca qui per validare (zero ripensamenti) ✂</span>
       </button>
     </div>
   </div>
+
+  <!-- Avvisi di bordo divertenti Air Marghe -->
+  <ul class="avvisi-bordo" aria-label="Avvisi di bordo Air Marghe">
+    <li><span>Equipaggio</span><b>Marti, Marco e Matte</b> — addetti al navigatore, alle valigie e al conto.</li>
+    <li><span>Bagaglio obbligatorio</span><b>Scarponi già rodati</b> — vietato presentarsi con scarpe nuove di zecca.</li>
+    <li><span>Servizio a bordo</span>Niente champagne in prima classe, ma <b>papanași caldi</b> appena arriviamo a Brașov.</li>
+  </ul>
 </section>
 
 <!-- ============ VENERDÌ ============ -->
@@ -213,7 +220,7 @@
   <div class="schede">
     <article class="scheda"><span class="ora">8:15</span><p>Trentacinque minuti di macchina fino a Zărnești, all'ingresso del parco nazionale.</p></article>
     <article class="scheda"><span class="ora">9:00</span><p>A piedi dentro le <b>gole di Zărnești</b>, fra pareti di roccia altissime, e poi su nel bosco fino al rifugio Curmătura.</p></article>
-    <article class="scheda"><span class="ora">12:00</span><p>Pranzo al rifugio, famoso per le zuppe. Chi ha ancora gambe sale al Piatra Mică, a 1.816 metri.</p></article>
+    <article class="scheda"><span class="ora">12:00</span><p>Pranzo al rifugio, famoso per le zuppe. Chi ha ancora gambe sale al Piatra Mică, a 1.816 metri — gli altri presidiano eroicamente il tavolo.</p></article>
     <article class="scheda"><span class="ora">14:00</span><p>Si scende fra i prati e i covoni di <b>Măgura</b>, un paese di pastori. Alla macchina verso le quattro.</p></article>
     <article class="scheda festa"><span class="ora">20:00</span><p>La <b>cena del tuo compleanno</b>, a Brașov — calici alti, candeline e tutto il tempo del mondo.</p></article>
   </div>
@@ -297,7 +304,7 @@
   <div class="schede">
     <article class="scheda"><span class="ora">9:30</span><p>La <b>Chiesa Nera</b>, la Strada Sforii, che è la via più stretta della Romania, e i bastioni.</p></article>
     <article class="scheda"><span class="ora">11:00</span><p>Sul <b>Tâmpa</b> in funivia, o a piedi in tre quarti d'ora, per la foto di famiglia sopra i tetti.</p></article>
-    <article class="scheda"><span class="ora">12:30</span><p>Pranzo in piazza: sarmale, ciorbă e papanași.</p></article>
+    <article class="scheda"><span class="ora">12:30</span><p>Pranzo in piazza: sarmale, ciorbă e papanași (alla dieta si pensa lunedì).</p></article>
     <article class="scheda"><span class="ora">19:15</span><p>Volo da Bucarest. A Malpensa alle 20:30.</p></article>
   </div>
 </section>
@@ -464,12 +471,12 @@
     <div class="zaino-barra" aria-hidden="true"><span id="zainoFill"></span></div>
   </div>
   <ul class="lista" id="lista">
-    <li><label><input type="checkbox" data-id="scarponi"><span>Scarponi comodi, già usati</span></label></li>
+    <li><label><input type="checkbox" data-id="scarponi"><span>Scarponi comodi, già rodati (niente scarpe nuove!)</span></label></li>
     <li><label><input type="checkbox" data-id="giacca"><span>Giacca a vento leggera, anche per la pioggia</span></label></li>
     <li><label><input type="checkbox" data-id="zaino"><span>Uno zaino piccolo e la borraccia</span></label></li>
     <li><label><input type="checkbox" data-id="cena"><span>Un vestito comodo ma carino per la cena</span></label></li>
-    <li><label><input type="checkbox" data-id="doc"><span>Carta d'identità valida</span></label></li>
-    <li><label><input type="checkbox" data-id="occhiali"><span>Occhiali da sole e crema</span></label></li>
+    <li><label><input type="checkbox" data-id="doc"><span>Carta d'identità valida (il portafoglio puoi anche dimenticarlo)</span></label></li>
+    <li><label><input type="checkbox" data-id="occhiali"><span>Occhiali da sole, crema e voglia di ridere</span></label></li>
   </ul>
 </section>
 

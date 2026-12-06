@@ -190,7 +190,7 @@
 
   function marcaImbarcata(conEffetto) {
     bp.classList.add('validata');
-    stubCta.textContent = 'Validata · Buon viaggio, Marghe!';
+    stubCta.textContent = 'Validata · Si parte davvero, Marghe!';
     try { localStorage.setItem(BP_KEY, '1'); } catch (_) {}
     if (conEffetto) {
       if (navigator.vibrate) navigator.vibrate([20, 30, 15]);

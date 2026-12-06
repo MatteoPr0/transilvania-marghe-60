@@ -362,6 +362,34 @@ em { font-style: italic; }
   transform: rotate(-14deg) scale(1);
 }
 
+/* Avvisi di bordo divertenti Air Marghe */
+.avvisi-bordo {
+  list-style: none;
+  max-width: 440px;
+  margin: 2.2rem auto 0;
+  text-align: left;
+  border-top: 1px solid rgba(227, 196, 122, .22);
+}
+.avvisi-bordo li {
+  padding: .9rem 0;
+  border-bottom: 1px solid rgba(227, 196, 122, .18);
+  font-size: .92rem;
+  line-height: 1.48;
+  color: rgba(245, 239, 227, .82);
+}
+.avvisi-bordo span {
+  display: block;
+  font: 600 .66rem/1 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: .32rem;
+}
+.avvisi-bordo b {
+  color: var(--crema);
+  font-weight: 600;
+}
+
 /* ---------- I TRE GIORNI ---------- */
 .giorno { z-index: 2; }
 .giorno-titolo { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(12svh + env(safe-area-inset-bottom)); }
