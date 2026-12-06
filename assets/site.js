@@ -131,12 +131,13 @@
       .to('.nastro.v', { yPercent: -106, duration: .68, ease: 'power3.inOut' }, .42)
       .to('.carta.sx', { xPercent: -102, duration: 1.08, ease: 'power4.inOut' }, .76)
       .to('.carta.dx', { xPercent: 102, duration: 1.08, ease: 'power4.inOut' }, .76)
-      .from('.hero .sfondo', { scale: 1.2, duration: 2.4, ease: 'power3.out' }, .76)
+      .from('.hero .nitida', { scale: 1.12, duration: .95, ease: 'power3.out', overwrite: 'auto' }, .76)
       .from('.hero h1 .pre > span', { yPercent: 115, duration: 1.1, ease: 'power4.out' }, 1.3)
       .from('.hero h1 .grande .l', { yPercent: 120, rotation: 8, opacity: 0, duration: 1.1, stagger: .055, ease: 'power4.out' }, 1.45)
       .from('.hero .occhiello, .hero .sotto, .scorri', { opacity: 0, y: 20, duration: .9, stagger: .12 }, 1.75)
       .add(() => {
         document.body.classList.remove('chiuso');
+        if (ok) ScrollTrigger.refresh();
       }, 1.55);
   }
 
@@ -206,21 +207,19 @@
     if (!bp.classList.contains('validata')) marcaImbarcata(true);
   });
 
-  // Inclinazione 3D + riflesso dorato al movimento puntatore
-  if (!calmo) {
+  // Inclinazione 3D + riflesso dorato al movimento puntatore (via GSAP, zero conflitto CSS)
+  if (!calmo && ok) {
     bp.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       const r = bp.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
-      const rx = (0.5 - py) * 9;
-      const ry = (px - 0.5) * 10;
       bp.style.setProperty('--mx', `${px * 100}%`);
       bp.style.setProperty('--my', `${py * 100}%`);
-      bp.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      gsap.to(bp, { rotationX: (0.5 - py) * 8, rotationY: (px - 0.5) * 9, duration: .3, ease: 'power2.out', overwrite: 'auto' });
     });
     bp.addEventListener('pointerleave', () => {
-      bp.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      gsap.to(bp, { rotationX: 0, rotationY: 0, duration: .45, ease: 'power2.out', overwrite: 'auto' });
     });
   }
 
@@ -271,7 +270,7 @@
   const MAPPA_TAPPE = [
     { x: 279.9, y: 213.8, badge: 'Bucarest Otopeni (OTP) · Ritiro auto a nord della città' },
     { x: 213.1, y: 76.5, badge: 'Sinaia · 1h30 da OTP · Castello Reale di Peleș' },
-    { x: 220.3, y: 24.2, badge: 'Brașov · La nostra base · 2 notti e cena dei 60 anni' },
+    { x: 220.3, y: 24.2, badge: 'Brașov · La nostra base · 2 notti nel centro storico' },
     { x: 174.6, y: 47.6, badge: 'Zărnești · 35 min da Brașov · Parco Piatra Craiului' }
   ];
   const mappaHalo = $('#mappaHalo');
@@ -375,7 +374,7 @@
 
   // Parole della lettera con accenti caldi sulle parole affettive
   const par = $('#parole');
-  const paroleCalde = new Set(['Marti,', 'Marco', 'Matte,', 'Carpazi,', 'tutta', 'per', 'te.']);
+  const paroleCalde = new Set(['Marti,', 'Marco', 'Matte,', 'Carpazi', 'tutto', 'per', 'te.']);
   par.innerHTML = par.textContent.trim().split(/\s+/).map(w =>
     `<span class="p${paroleCalde.has(w) ? ' caldo' : ''}">${w}</span>`
   ).join(' ');
@@ -398,7 +397,7 @@
     const LC = cresta.getTotalLength();
     gsap.set(cresta, { strokeDasharray: LC, strokeDashoffset: LC });
     const tlLet = gsap.timeline({
-      scrollTrigger: { trigger: '.lettera', start: 'top 45%', end: 'bottom 125%', scrub: .5 }
+      scrollTrigger: { trigger: '.lettera', start: 'top 38%', end: 'bottom 95%', scrub: .4 }
     });
     tlLet.to('#parole .p', { opacity: 1, ease: 'none', stagger: .09 }, 0)
          .to(cresta, { strokeDashoffset: 0, ease: 'none', duration: .9 }, '>-0.4');
@@ -407,47 +406,43 @@
     const arco = $('#arcoPieno');
     const L = arco.getTotalLength();
     gsap.set(arco, { strokeDasharray: L, strokeDashoffset: L });
-    const tlVolo = gsap.timeline({ scrollTrigger: { trigger: '.rotta', start: 'top 85%', end: 'bottom 35%', scrub: .8 } });
+    const tlVolo = gsap.timeline({ scrollTrigger: { trigger: '.rotta', start: 'top 85%', end: 'bottom 35%', scrub: .5 } });
     tlVolo.to(arco, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
     if (window.MotionPathPlugin) {
       tlVolo.to('#aereo', { ease: 'none', motionPath: { path: '#arco', align: '#arco', alignOrigin: [.5, .5], autoRotate: true } }, 0);
       tlVolo.progress(.001).progress(0);
     }
-    gsap.from('.volo h2, .volo .etichetta', { y: 40, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.volo', start: 'top 72%' } });
-    gsap.from('.carta-imbarco', { rotationX: -55, y: 60, opacity: 0, duration: 1.15, ease: 'power3.out', scrollTrigger: { trigger: '.bp-stage', start: 'top 86%' } });
+    gsap.from('.volo h2, .volo .etichetta', { y: 36, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.volo', start: 'top 76%', once: true } });
+    gsap.from('.carta-imbarco', { rotationX: -32, y: 44, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.bp-stage', start: 'top 88%', once: true } });
 
-    // I tre giorni
+    // I tre giorni (singolo timeline pulito per evitare conflitti di transform)
     $$('.giorno').forEach(g => {
       const schede = $('.schede', g);
-      gsap.timeline({ scrollTrigger: { trigger: schede, start: 'top bottom', end: 'top 20%', scrub: .6 } })
-        .to($('.sfocata', g), { opacity: 1, scale: 1.18, ease: 'none' }, 0)
-        .to($('.nitida', g), { scale: 1.18, ease: 'none' }, 0)
-        .to($('.giorno-titolo', g), { y: -90, opacity: 0, ease: 'power1.in' }, 0);
+      gsap.timeline({ scrollTrigger: { trigger: schede, start: 'top bottom', end: 'top 18%', scrub: .45 } })
+        .to($('.sfocata', g), { opacity: 1, scale: 1.14, ease: 'none' }, 0)
+        .to($('.nitida', g), { scale: 1.14, ease: 'none' }, 0)
+        .to($('.giorno-titolo', g), { y: -80, opacity: 0, ease: 'power1.in' }, 0);
       gsap.from($$('.g-nome, h2', $('.giorno-titolo', g)), {
-        y: 50, opacity: 0, duration: 1.1, stagger: .12, ease: 'power3.out',
-        scrollTrigger: { trigger: g, start: 'top 55%' }
-      });
-      gsap.fromTo($('.nitida', g), { yPercent: -6 }, {
-        yPercent: 0, ease: 'none',
-        scrollTrigger: { trigger: g, start: 'top bottom', end: 'top top', scrub: true }
+        y: 44, opacity: 0, duration: .95, stagger: .1, ease: 'power3.out',
+        scrollTrigger: { trigger: g, start: 'top 62%', once: true }
       });
       $$('.scheda', g).forEach((s, i) => {
         gsap.from(s, {
-          y: 68, opacity: 0, rotation: i % 2 ? 2.2 : -2.2, scale: .95, duration: .85, ease: 'power3.out',
-          scrollTrigger: { trigger: s, start: 'top 92%', toggleActions: 'play none none reverse' }
+          y: 48, opacity: 0, rotation: i % 2 ? 1.8 : -1.8, scale: .97, duration: .75, ease: 'power3.out',
+          scrollTrigger: { trigger: s, start: 'top 92%', once: true }
         });
       });
     });
 
     // Il cammino
-    gsap.fromTo('.cammino-sfondo', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.cammino', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.cammino h2, .cammino .etichetta', { y: 40, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.cammino', start: 'top 70%' } });
+    gsap.fromTo('.cammino-sfondo', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.cammino', start: 'top bottom', end: 'bottom top', scrub: .4 } });
+    gsap.from('.cammino h2, .cammino .etichetta', { y: 36, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.cammino', start: 'top 75%', once: true } });
     $$('.numeri b').forEach(b => {
       const obj = { v: 0 };
       gsap.to(obj, {
-        v: +b.dataset.n, duration: 1.7, ease: 'power2.out',
+        v: +b.dataset.n, duration: 1.5, ease: 'power2.out',
         onUpdate: () => { b.textContent = Math.round(obj.v).toLocaleString('it-IT'); },
-        scrollTrigger: { trigger: '.numeri', start: 'top 85%' }
+        scrollTrigger: { trigger: '.numeri', start: 'top 86%', once: true }
       });
     });
 
@@ -457,12 +452,12 @@
     const tappe = $$('.profilo .tappa');
     gsap.set(tappe, { opacity: 0, y: 12 });
     gsap.set(profiloHalo, { opacity: 0 });
-    const tlP = gsap.timeline({ scrollTrigger: { trigger: '.profilo', start: 'top 85%', end: 'bottom 45%', scrub: .7 } });
+    const tlP = gsap.timeline({ scrollTrigger: { trigger: '.profilo', start: 'top 85%', end: 'bottom 45%', scrub: .5 } });
     tlP.to(linea, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0)
        .from('#profiloArea', { opacity: 0, ease: 'none', duration: 1 }, 0);
     [.05, .3, .55, .85].forEach((t, i) => tlP.to(tappe[i], { opacity: 1, y: 0, duration: .12 }, t));
     tlP.to(profiloHalo, { opacity: 1, duration: .14 }, .55);
-    gsap.from('.cammino-nota', { opacity: 0, y: 20, duration: .9, scrollTrigger: { trigger: '.cammino-nota', start: 'top 92%' } });
+    gsap.from('.cammino-nota', { opacity: 0, y: 18, duration: .8, scrollTrigger: { trigger: '.cammino-nota', start: 'top 92%', once: true } });
 
     // La mappa: strada che si disegna
     const strada = $('#strada');
@@ -471,31 +466,33 @@
     const pins = $$('.mappa .pin');
     gsap.set(pins, { opacity: 0, scale: 0, transformOrigin: 'center center' });
     gsap.set(mappaHalo, { opacity: 0 });
-    const tlM = gsap.timeline({ scrollTrigger: { trigger: '.mappa-quadro', start: 'top 84%', end: 'bottom 45%', scrub: .6 } });
+    const tlM = gsap.timeline({ scrollTrigger: { trigger: '.mappa-quadro', start: 'top 84%', end: 'bottom 45%', scrub: .5 } });
     tlM.to(pins[0], { opacity: 1, scale: 1, duration: .08 }, 0)
        .to(strada, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0)
        .to(pins[1], { opacity: 1, scale: 1, duration: .08 }, .42)
        .to(pins[2], { opacity: 1, scale: 1, duration: .08 }, .78)
        .to(mappaHalo, { opacity: 1, duration: .12 }, .78)
        .to(pins[3], { opacity: 1, scale: 1, duration: .08 }, .95);
-    gsap.from('.mappa h2, .mappa .etichetta', { y: 36, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.mappa', start: 'top 82%' } });
-    ScrollTrigger.batch('.tappe li', { start: 'top 95%', onEnter: els => gsap.from(els, { x: -24, opacity: 0, stagger: .08, duration: .6, ease: 'power3.out' }) });
+    gsap.from('.mappa h2, .mappa .etichetta', { y: 34, opacity: 0, duration: .85, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.mappa', start: 'top 82%', once: true } });
+    gsap.set('.tappe li', { opacity: 0, x: -20 });
+    ScrollTrigger.batch('.tappe li', { start: 'top 94%', once: true, onEnter: els => gsap.to(els, { x: 0, opacity: 1, stagger: .08, duration: .55, ease: 'power3.out' }) });
 
     // Galleria cartoline a ventaglio
-    gsap.from('.galleria h2, .galleria .etichetta, .suggerimento', { y: 36, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.galleria', start: 'top 84%' } });
-    gsap.from('.pol-wrap', { x: 110, y: 28, opacity: 0, duration: .85, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.striscia', start: 'top 90%' } });
+    gsap.from('.galleria h2, .galleria .etichetta, .suggerimento', { y: 34, opacity: 0, duration: .85, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.galleria', start: 'top 84%', once: true } });
+    gsap.from('.pol-wrap', { x: 90, y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '.striscia', start: 'top 90%', once: true } });
 
-    // Zaino
-    gsap.from('.zaino h2, .zaino .etichetta, .zaino-intro', { y: 36, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.zaino', start: 'top 82%' } });
-    ScrollTrigger.batch('.lista li', { start: 'top 95%', onEnter: els => gsap.from(els, { y: 20, opacity: 0, stagger: .06, duration: .5, ease: 'power2.out' }) });
+    // Zaino (pre-hidden per zero flash)
+    gsap.from('.zaino h2, .zaino .etichetta, .zaino-intro', { y: 34, opacity: 0, duration: .85, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.zaino', start: 'top 82%', once: true } });
+    gsap.set('.lista li', { opacity: 0, y: 16 });
+    ScrollTrigger.batch('.lista li', { start: 'top 94%', once: true, onEnter: els => gsap.to(els, { y: 0, opacity: 1, stagger: .06, duration: .45, ease: 'power2.out' }) });
 
     // Finale: foto da sfocata torna nitida + candelina appare subito all'ingresso
-    gsap.timeline({ scrollTrigger: { trigger: '.finale', start: 'top bottom', end: 'top top', scrub: .6 } })
+    gsap.timeline({ scrollTrigger: { trigger: '.finale', start: 'top bottom', end: 'top top', scrub: .45 } })
       .fromTo('.finale .sfocata', { opacity: 1 }, { opacity: 0, ease: 'none' }, 0)
-      .fromTo('.finale .nitida', { scale: 1.24 }, { scale: 1, ease: 'none' }, 0);
-    gsap.from('.candelina, .desiderio-hint', { opacity: 0, y: 20, duration: .85, stagger: .1, scrollTrigger: { trigger: '.finale', start: 'top 65%' } });
-    gsap.from('.finale h2 .riga > span', { yPercent: 115, duration: 1.15, stagger: .14, ease: 'power4.out', scrollTrigger: { trigger: '.finale', start: 'top 60%' } });
-    gsap.from('.firma, .coriandoli', { opacity: 0, y: 22, duration: .9, stagger: .12, delay: .25, scrollTrigger: { trigger: '.finale', start: 'top 60%' } });
+      .fromTo('.finale .nitida', { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
+    gsap.from('.candelina, .desiderio-hint', { opacity: 0, y: 20, duration: .85, stagger: .1, scrollTrigger: { trigger: '.finale', start: 'top 65%', once: true } });
+    gsap.from('.finale h2 .riga > span', { yPercent: 115, duration: 1.15, stagger: .14, ease: 'power4.out', scrollTrigger: { trigger: '.finale', start: 'top 60%', once: true } });
+    gsap.from('.firma, .coriandoli', { opacity: 0, y: 22, duration: .9, stagger: .12, delay: .25, scrollTrigger: { trigger: '.finale', start: 'top 60%', once: true } });
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {

@@ -24,7 +24,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-body.chiuso { overflow: hidden; height: 100svh; }
+body.chiuso { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button {
@@ -46,15 +46,10 @@ em { font-style: italic; }
   margin-bottom: 1rem;
 }
 
-/* ---------- grana pellicola e barra di progresso ---------- */
+/* ---------- grana pellicola statica (zero repaint allo scroll) e barra ---------- */
 .grana {
-  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .065;
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grana 1.2s steps(6) infinite;
-}
-@keyframes grana {
-  0%{background-position:0 0} 20%{background-position:-37px 23px} 40%{background-position:29px -17px}
-  60%{background-position:-13px -41px} 80%{background-position:43px 11px} 100%{background-position:0 0}
 }
 .barra { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 85; pointer-events: none; }
 .barra span {
@@ -149,8 +144,8 @@ em { font-style: italic; }
 
 /* ---------- CAPITOLI CON FOTO STICKY ---------- */
 .capitolo { position: relative; }
-.sfondo { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
-.sfondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
+.sfondo { position: sticky; top: 0; height: 100lvh; overflow: hidden; contain: layout paint; }
+.sfondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; backface-visibility: hidden; }
 .sfondo .sfocata { opacity: 0; transform: scale(1.08); }
 .velo {
   position: absolute; inset: 0;
@@ -244,8 +239,10 @@ em { font-style: italic; }
   border-radius: 18px;
   text-align: left;
   transform-style: preserve-3d;
-  transition: transform .18s ease-out;
-  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, .5));
+  will-change: transform;
+}
+.ci-main {
+  box-shadow: 0 22px 44px rgba(0, 0, 0, .42);
 }
 .ci-sheen {
   position: absolute; inset: 0; border-radius: 18px; pointer-events: none; z-index: 6;
@@ -430,10 +427,9 @@ em { font-style: italic; }
 .numeri small { font-size: .82rem; color: rgba(245, 239, 227, .78); }
 
 .profilo-card {
-  background: rgba(10, 26, 20, .62);
+  background: rgba(10, 26, 20, .78);
   border: 1px solid rgba(227, 196, 122, .24);
   border-radius: 20px; padding: 1.25rem 1.2rem 1.1rem;
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
 .profilo { width: 100%; overflow: visible; }
 .profilo .tappa { cursor: pointer; outline: none; }
